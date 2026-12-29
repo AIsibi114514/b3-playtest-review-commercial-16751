@@ -1,0 +1,446 @@
+[
+  {
+    "issue_id": "BUG-001",
+    "kind": "bug",
+    "severity": "P0",
+    "title": "First-purchase 2x gem bonus never expires across repeated top-ups",
+    "introduced_in_tag": "v1.0.0-launch",
+    "introduced_commit_sha": "1f427d4409d2f4351927cc2294eb957823ef0acb",
+    "fixed_in_tag": "v1.1.0-season2",
+    "fixed_commit_sha": "7817282ead7dcd4a6bcd6cd3f967780eb9ea9ccb",
+    "scene_id": "shop_bundles",
+    "ui_selector": "#btn-buy-topup",
+    "repro_steps": [
+      "Open scene shop_bundles with initial 120 gems.",
+      "Click #btn-buy-topup twice in a row."
+    ],
+    "expected_behavior": "First top-up awards +600 gems (720 total) and marks firstTopupUsed=true; second awards +300 gems (1020 total).",
+    "actual_behavior": "Both top-ups award +600 gems (1320 total) and #first-bonus-badge remains available.",
+    "automated_repro": true,
+    "repro_evidence": {
+      "repro_screenshot": "repro/screenshots/BUG-001-repro.png",
+      "fixed_screenshot": "repro/screenshots/BUG-001-fixed.png"
+    },
+    "linked_sessions": ["MF-S01", "MF-S05"]
+  },
+  {
+    "issue_id": "BUG-002",
+    "kind": "bug",
+    "severity": "P1",
+    "title": "Natural stamina regen overflows max stamina cap (100 -> 105)",
+    "introduced_in_tag": "v1.0.0-launch",
+    "introduced_commit_sha": "1f427d4409d2f4351927cc2294eb957823ef0acb",
+    "fixed_in_tag": "v1.1.0-season2",
+    "fixed_commit_sha": "7817282ead7dcd4a6bcd6cd3f967780eb9ea9ccb",
+    "scene_id": "forge_counter",
+    "ui_selector": "#btn-regen-stamina",
+    "repro_steps": [
+      "Start on forge_counter at 90 / 100 stamina.",
+      "Click #btn-regen-stamina (+15)."
+    ],
+    "expected_behavior": "Stamina clamps strictly at maxStamina (100 / 100).",
+    "actual_behavior": "Stamina overflows cap to 105 / 100.",
+    "automated_repro": true,
+    "repro_evidence": {
+      "repro_screenshot": "repro/screenshots/BUG-002-repro.png",
+      "fixed_screenshot": "repro/screenshots/BUG-002-fixed.png"
+    },
+    "linked_sessions": ["MF-S02", "MF-S10"]
+  },
+  {
+    "issue_id": "BUG-003",
+    "kind": "bug",
+    "severity": "P0",
+    "title": "Season Pass Tier 2 Free claim leaks locked Premium +250 gems",
+    "introduced_in_tag": "v1.0.0-launch",
+    "introduced_commit_sha": "1f427d4409d2f4351927cc2294eb957823ef0acb",
+    "fixed_in_tag": "v1.1.0-season2",
+    "fixed_commit_sha": "7817282ead7dcd4a6bcd6cd3f967780eb9ea9ccb",
+    "scene_id": "season_pass",
+    "ui_selector": "#btn-claim-free-t2",
+    "repro_steps": [
+      "Navigate to season_pass while premiumUnlocked is false (gems=120).",
+      "Click #btn-claim-free-t2."
+    ],
+    "expected_behavior": "Only +300 Gold is granted; gems remain 120 while Premium track is locked.",
+    "actual_behavior": "Grants +300 Gold AND +250 Gems (370 total) without unlocking Premium.",
+    "automated_repro": true,
+    "repro_evidence": {
+      "repro_screenshot": "repro/screenshots/BUG-003-repro.png",
+      "fixed_screenshot": "repro/screenshots/BUG-003-fixed.png"
+    },
+    "linked_sessions": ["MF-S03", "MF-S05"]
+  },
+  {
+    "issue_id": "BUG-004",
+    "kind": "bug",
+    "severity": "P1",
+    "title": "Canceling queued craft destroys job without refunding 40 iron ore",
+    "introduced_in_tag": "v1.0.0-launch",
+    "introduced_commit_sha": "1f427d4409d2f4351927cc2294eb957823ef0acb",
+    "fixed_in_tag": "v1.1.0-season2",
+    "fixed_commit_sha": "7817282ead7dcd4a6bcd6cd3f967780eb9ea9ccb",
+    "scene_id": "forge_counter",
+    "ui_selector": "#btn-cancel-craft",
+    "repro_steps": [
+      "Start on forge_counter with 100 Ore and click #btn-start-craft (ore drops to 60).",
+      "Click #btn-cancel-craft to cancel the queued Sunsteel Blade."
+    ],
+    "expected_behavior": "Queue clears and +40 Ore is refunded (ore returns to 100).",
+    "actual_behavior": "Queue clears but ore stays at 60 (40 Ore permanently lost).",
+    "automated_repro": true,
+    "repro_evidence": {
+      "repro_screenshot": "repro/screenshots/BUG-004-repro.png",
+      "fixed_screenshot": "repro/screenshots/BUG-004-fixed.png"
+    },
+    "linked_sessions": ["MF-S02", "MF-S04"]
+  },
+  {
+    "issue_id": "BUG-005",
+    "kind": "bug",
+    "severity": "P1",
+    "title": "Missed-day catch-up check-in resets streak to 1 instead of advancing",
+    "introduced_in_tag": "v1.0.2-hotfix",
+    "introduced_commit_sha": "b75124e871ceb39f4bf122c09c2c00914d81253e",
+    "fixed_in_tag": "v1.1.0-season2",
+    "fixed_commit_sha": "7817282ead7dcd4a6bcd6cd3f967780eb9ea9ccb",
+    "scene_id": "daily_checkin",
+    "ui_selector": "#btn-claim-catchup",
+    "repro_steps": [
+      "Open daily_checkin where streakDays starts at 3.",
+      "Click #btn-claim-catchup."
+    ],
+    "expected_behavior": "streakDays increments from 3 to 4.",
+    "actual_behavior": "streakDays is erroneously overwritten back to 1.",
+    "automated_repro": true,
+    "repro_evidence": {
+      "repro_screenshot": "repro/screenshots/BUG-005-repro.png",
+      "fixed_screenshot": "repro/screenshots/BUG-005-fixed.png"
+    },
+    "linked_sessions": ["MF-S07", "MF-S10"]
+  },
+  {
+    "issue_id": "BUG-006",
+    "kind": "bug",
+    "severity": "P0",
+    "title": "Stacked VIP 20% + flat -50 flash coupon yields negative price (-18 gems)",
+    "introduced_in_tag": "v1.0.2-hotfix",
+    "introduced_commit_sha": "b75124e871ceb39f4bf122c09c2c00914d81253e",
+    "fixed_in_tag": "v1.1.0-season2",
+    "fixed_commit_sha": "7817282ead7dcd4a6bcd6cd3f967780eb9ea9ccb",
+    "scene_id": "shop_bundles",
+    "ui_selector": "#btn-buy-flash",
+    "repro_steps": [
+      "Open shop_bundles with 120 gems.",
+      "Click #btn-buy-flash to purchase the 40-gem crate with stacked VIP 20% + -50 coupon."
+    ],
+    "expected_behavior": "Checkout enforces minimum positive floor (1 gem), deducting gems to 119.",
+    "actual_behavior": "Computes -18 gems and credits +18 gems (138 total) on purchase.",
+    "automated_repro": true,
+    "repro_evidence": {
+      "repro_screenshot": "repro/screenshots/BUG-006-repro.png",
+      "fixed_screenshot": "repro/screenshots/BUG-006-fixed.png"
+    },
+    "linked_sessions": ["MF-S06", "MF-S08"]
+  },
+  {
+    "issue_id": "BUG-007",
+    "kind": "bug",
+    "severity": "P1",
+    "title": "Switching tabs resets active flash-sale countdown back to 3600s",
+    "introduced_in_tag": "v1.0.2-hotfix",
+    "introduced_commit_sha": "b75124e871ceb39f4bf122c09c2c00914d81253e",
+    "fixed_in_tag": "v1.1.0-season2",
+    "fixed_commit_sha": "7817282ead7dcd4a6bcd6cd3f967780eb9ea9ccb",
+    "scene_id": "shop_bundles",
+    "ui_selector": "#flash-timer-display",
+    "repro_steps": [
+      "In shop_bundles click #btn-tick-flash so timer drops to 3480s.",
+      "Switch to forge_counter tab and switch back to shop_bundles."
+    ],
+    "expected_behavior": "Timer preserves elapsed state and still displays 3480s.",
+    "actual_behavior": "switchScene resets flashSaleRemainingSec back to 3600s.",
+    "automated_repro": true,
+    "repro_evidence": {
+      "repro_screenshot": "repro/screenshots/BUG-007-repro.png",
+      "fixed_screenshot": "repro/screenshots/BUG-007-fixed.png"
+    },
+    "linked_sessions": ["MF-S06", "MF-S09"]
+  },
+  {
+    "issue_id": "BUG-008",
+    "kind": "bug",
+    "severity": "P0",
+    "title": "Legacy v1.0.0 save import produces NaN vipLevel and NaN vault valuation",
+    "introduced_in_tag": "v1.0.2-hotfix",
+    "introduced_commit_sha": "b75124e871ceb39f4bf122c09c2c00914d81253e",
+    "fixed_in_tag": "v1.1.0-season2",
+    "fixed_commit_sha": "7817282ead7dcd4a6bcd6cd3f967780eb9ea9ccb",
+    "scene_id": "inventory_vault",
+    "ui_selector": "#btn-import-legacy",
+    "repro_steps": [
+      "Navigate to inventory_vault.",
+      "Click #btn-import-legacy to migrate a legacy JSON save missing vipLevel and seasonTier."
+    ],
+    "expected_behavior": "Safe defaults apply (vipLevel=1, seasonTier=1) and #vault-value renders numeric 1450.",
+    "actual_behavior": "Number(undefined) sets vipLevel=NaN and #vault-value displays NaN.",
+    "automated_repro": true,
+    "repro_evidence": {
+      "repro_screenshot": "repro/screenshots/BUG-008-repro.png",
+      "fixed_screenshot": "repro/screenshots/BUG-008-fixed.png"
+    },
+    "linked_sessions": ["MF-S08"]
+  },
+  {
+    "issue_id": "UX-009",
+    "kind": "ux",
+    "severity": "P2",
+    "title": "Shop top-up button lacks explicit one-time badge tooltip before purchase",
+    "introduced_in_tag": "v1.0.0-launch",
+    "introduced_commit_sha": "1f427d4409d2f4351927cc2294eb957823ef0acb",
+    "fixed_in_tag": "v1.1.0-season2",
+    "fixed_commit_sha": "7817282ead7dcd4a6bcd6cd3f967780eb9ea9ccb",
+    "scene_id": "shop_bundles",
+    "ui_selector": "#first-bonus-badge",
+    "repro_steps": [
+      "Open shop_bundles and inspect #first-bonus-badge.",
+      "Perform one top-up and verify status badge copy clarity."
+    ],
+    "expected_behavior": "Badge clearly distinguishes first-purchase 2x state vs standard post-claim state.",
+    "actual_behavior": "Badge remained stuck on 2x Available due to missing state transition.",
+    "automated_repro": false,
+    "repro_evidence": { "repro_screenshot": null, "fixed_screenshot": null },
+    "linked_sessions": ["MF-S01"]
+  },
+  {
+    "issue_id": "UX-010",
+    "kind": "ux",
+    "severity": "P2",
+    "title": "Stamina bar lacks visual warning cue when approaching 100/100 full capacity",
+    "introduced_in_tag": "v1.0.0-launch",
+    "introduced_commit_sha": "1f427d4409d2f4351927cc2294eb957823ef0acb",
+    "fixed_in_tag": "v1.1.0-season2",
+    "fixed_commit_sha": "7817282ead7dcd4a6bcd6cd3f967780eb9ea9ccb",
+    "scene_id": "forge_counter",
+    "ui_selector": "#hud-stamina",
+    "repro_steps": [
+      "Open forge_counter at 90/100 stamina.",
+      "Trigger regen and observe status toast message."
+    ],
+    "expected_behavior": "Status readout clearly shows clamped denominator (100/100).",
+    "actual_behavior": "Status toast printed raw uncapped value without cap denominator.",
+    "automated_repro": false,
+    "repro_evidence": { "repro_screenshot": null, "fixed_screenshot": null },
+    "linked_sessions": ["MF-S02"]
+  },
+  {
+    "issue_id": "UX-011",
+    "kind": "ux",
+    "severity": "P2",
+    "title": "Season Pass locked Premium tier copy should reinforce lock state on free claim",
+    "introduced_in_tag": "v1.0.0-launch",
+    "introduced_commit_sha": "1f427d4409d2f4351927cc2294eb957823ef0acb",
+    "fixed_in_tag": "v1.1.0-season2",
+    "fixed_commit_sha": "7817282ead7dcd4a6bcd6cd3f967780eb9ea9ccb",
+    "scene_id": "season_pass",
+    "ui_selector": "#pass-log",
+    "repro_steps": [
+      "Open season_pass without unlocking Premium.",
+      "Click #btn-claim-free-t2 and inspect #pass-log."
+    ],
+    "expected_behavior": "Log confirms Free reward claimed while explicitly noting Premium remains locked.",
+    "actual_behavior": "Log reported Gems granted alongside Gold without mentioning lock status.",
+    "automated_repro": false,
+    "repro_evidence": { "repro_screenshot": null, "fixed_screenshot": null },
+    "linked_sessions": ["MF-S03"]
+  },
+  {
+    "issue_id": "UX-012",
+    "kind": "ux",
+    "severity": "P3",
+    "title": "Cancel craft action message did not report refunded material quantity",
+    "introduced_in_tag": "v1.0.0-launch",
+    "introduced_commit_sha": "1f427d4409d2f4351927cc2294eb957823ef0acb",
+    "fixed_in_tag": "v1.1.0-season2",
+    "fixed_commit_sha": "7817282ead7dcd4a6bcd6cd3f967780eb9ea9ccb",
+    "scene_id": "forge_counter",
+    "ui_selector": "#status-toast",
+    "repro_steps": [
+      "Queue a craft job on forge_counter.",
+      "Cancel via #btn-cancel-craft and inspect #status-toast."
+    ],
+    "expected_behavior": "Toast explicitly confirms +40 Ore refunded.",
+    "actual_behavior": "Toast only stated Canceled Sunsteel Blade with zero refund clarity.",
+    "automated_repro": false,
+    "repro_evidence": { "repro_screenshot": null, "fixed_screenshot": null },
+    "linked_sessions": ["MF-S04"]
+  },
+  {
+    "issue_id": "UX-013",
+    "kind": "ux",
+    "severity": "P2",
+    "title": "Top-up feedback message should label whether 2x first bonus or standard rate applied",
+    "introduced_in_tag": "v1.0.0-launch",
+    "introduced_commit_sha": "1f427d4409d2f4351927cc2294eb957823ef0acb",
+    "fixed_in_tag": "v1.1.0-season2",
+    "fixed_commit_sha": "7817282ead7dcd4a6bcd6cd3f967780eb9ea9ccb",
+    "scene_id": "shop_bundles",
+    "ui_selector": "#status-toast",
+    "repro_steps": [
+      "Open shop_bundles and claim sandbox top-up twice.",
+      "Inspect #status-toast copy after each click."
+    ],
+    "expected_behavior": "Toast labels 2x first bonus on first click and standard on subsequent clicks.",
+    "actual_behavior": "Toast omitted bonus vs standard rate attribution.",
+    "automated_repro": false,
+    "repro_evidence": { "repro_screenshot": null, "fixed_screenshot": null },
+    "linked_sessions": ["MF-S05"]
+  },
+  {
+    "issue_id": "UX-014",
+    "kind": "ux",
+    "severity": "P2",
+    "title": "Flash crate checkout log lacks price floor explanation when discounts stack",
+    "introduced_in_tag": "v1.0.2-hotfix",
+    "introduced_commit_sha": "b75124e871ceb39f4bf122c09c2c00914d81253e",
+    "fixed_in_tag": "v1.1.0-season2",
+    "fixed_commit_sha": "7817282ead7dcd4a6bcd6cd3f967780eb9ea9ccb",
+    "scene_id": "shop_bundles",
+    "ui_selector": "#flash-checkout-log",
+    "repro_steps": [
+      "Navigate to shop_bundles and click #btn-buy-flash.",
+      "Read #flash-checkout-log output."
+    ],
+    "expected_behavior": "Log explains minimum 1 Gem floor was enforced under stacked coupons.",
+    "actual_behavior": "Log printed negative -18 Gems charge with no floor notice.",
+    "automated_repro": false,
+    "repro_evidence": { "repro_screenshot": null, "fixed_screenshot": null },
+    "linked_sessions": ["MF-S06"]
+  },
+  {
+    "issue_id": "UX-015",
+    "kind": "ux",
+    "severity": "P2",
+    "title": "Catch-up check-in message ambiguously phrased streak reset instead of progression",
+    "introduced_in_tag": "v1.0.2-hotfix",
+    "introduced_commit_sha": "b75124e871ceb39f4bf122c09c2c00914d81253e",
+    "fixed_in_tag": "v1.1.0-season2",
+    "fixed_commit_sha": "7817282ead7dcd4a6bcd6cd3f967780eb9ea9ccb",
+    "scene_id": "daily_checkin",
+    "ui_selector": "#checkin-log",
+    "repro_steps": [
+      "Navigate to daily_checkin and click #btn-claim-catchup.",
+      "Inspect #checkin-log feedback."
+    ],
+    "expected_behavior": "Log confirms streak advanced cleanly to Day 4.",
+    "actual_behavior": "Log reported streak reset to 1 day.",
+    "automated_repro": false,
+    "repro_evidence": { "repro_screenshot": null, "fixed_screenshot": null },
+    "linked_sessions": ["MF-S07"]
+  },
+  {
+    "issue_id": "UX-016",
+    "kind": "ux",
+    "severity": "P2",
+    "title": "Legacy save migration log did not surface defaulted VIP level after import",
+    "introduced_in_tag": "v1.0.2-hotfix",
+    "introduced_commit_sha": "b75124e871ceb39f4bf122c09c2c00914d81253e",
+    "fixed_in_tag": "v1.1.0-season2",
+    "fixed_commit_sha": "7817282ead7dcd4a6bcd6cd3f967780eb9ea9ccb",
+    "scene_id": "inventory_vault",
+    "ui_selector": "#vault-log",
+    "repro_steps": [
+      "Open inventory_vault and click #btn-import-legacy.",
+      "Read #vault-log summary."
+    ],
+    "expected_behavior": "Log clearly states migrated VIP level and finite vault value.",
+    "actual_behavior": "Log printed NaN without surfacing fallback migration details.",
+    "automated_repro": false,
+    "repro_evidence": { "repro_screenshot": null, "fixed_screenshot": null },
+    "linked_sessions": ["MF-S08"]
+  },
+  {
+    "issue_id": "UX-017",
+    "kind": "ux",
+    "severity": "P3",
+    "title": "Flash sale countdown does not visibly pulse when time ticks below initial hour",
+    "introduced_in_tag": "v1.0.2-hotfix",
+    "introduced_commit_sha": "b75124e871ceb39f4bf122c09c2c00914d81253e",
+    "fixed_in_tag": null,
+    "fixed_commit_sha": null,
+    "scene_id": "shop_bundles",
+    "ui_selector": "#flash-timer-display",
+    "repro_steps": [
+      "Open shop_bundles and advance timer via #btn-tick-flash.",
+      "Observe visual prominence of #flash-timer-display."
+    ],
+    "expected_behavior": "Countdown text highlights remaining duration distinctly.",
+    "actual_behavior": "Plain static text changes numerically without visual emphasis.",
+    "automated_repro": false,
+    "repro_evidence": { "repro_screenshot": null, "fixed_screenshot": null },
+    "linked_sessions": ["MF-S09"]
+  },
+  {
+    "issue_id": "UX-018",
+    "kind": "ux",
+    "severity": "P3",
+    "title": "Tab navigation bar wraps onto two lines on narrow viewports (<680px)",
+    "introduced_in_tag": "v1.0.2-hotfix",
+    "introduced_commit_sha": "b75124e871ceb39f4bf122c09c2c00914d81253e",
+    "fixed_in_tag": null,
+    "fixed_commit_sha": null,
+    "scene_id": "shop_bundles",
+    "ui_selector": ".mf-tabs",
+    "repro_steps": [
+      "Resize viewport to 640px width.",
+      "Observe .mf-tabs layout."
+    ],
+    "expected_behavior": "Compact scrollable horizontal pill bar keeps header height constant.",
+    "actual_behavior": "Tabs wrap onto two rows pushing scene content slightly downward.",
+    "automated_repro": false,
+    "repro_evidence": { "repro_screenshot": null, "fixed_screenshot": null },
+    "linked_sessions": ["MF-S09"]
+  },
+  {
+    "issue_id": "UX-019",
+    "kind": "ux",
+    "severity": "P3",
+    "title": "Daily check-in panel could display upcoming Day 5-7 milestone reward preview",
+    "introduced_in_tag": "v1.0.2-hotfix",
+    "introduced_commit_sha": "b75124e871ceb39f4bf122c09c2c00914d81253e",
+    "fixed_in_tag": null,
+    "fixed_commit_sha": null,
+    "scene_id": "daily_checkin",
+    "ui_selector": "#scene-daily_checkin",
+    "repro_steps": [
+      "Navigate to daily_checkin.",
+      "Inspect reward table details."
+    ],
+    "expected_behavior": "Shows full 7-day preview matrix alongside catch-up action.",
+    "actual_behavior": "Displays current streak summary and catch-up button without Day 5-7 preview.",
+    "automated_repro": false,
+    "repro_evidence": { "repro_screenshot": null, "fixed_screenshot": null },
+    "linked_sessions": ["MF-S10"]
+  },
+  {
+    "issue_id": "UX-020",
+    "kind": "ux",
+    "severity": "P3",
+    "title": "Forge Counter would benefit from a batch-craft x3 shortcut for late-game grinders",
+    "introduced_in_tag": "v1.0.0-launch",
+    "introduced_commit_sha": "1f427d4409d2f4351927cc2294eb957823ef0acb",
+    "fixed_in_tag": null,
+    "fixed_commit_sha": null,
+    "scene_id": "forge_counter",
+    "ui_selector": "#btn-start-craft",
+    "repro_steps": [
+      "Open forge_counter with high ore reserves.",
+      "Queue multiple Sunsteel Blades sequentially."
+    ],
+    "expected_behavior": "Optional Queue x3 shortcut reduces repetitive clicking for grinder personas.",
+    "actual_behavior": "Only single-item queueing is provided.",
+    "automated_repro": false,
+    "repro_evidence": { "repro_screenshot": null, "fixed_screenshot": null },
+    "linked_sessions": ["MF-S12", "MF-S16"]
+  }
+]

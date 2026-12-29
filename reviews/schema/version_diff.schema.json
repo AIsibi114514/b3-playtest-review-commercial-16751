@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clawhunt.store/schemas/b3-16751/version_diff.schema.json",
+  "title": "MerchantForge Live Version Convergence Matrix",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["problem_id", "project_title", "versions"],
+  "properties": {
+    "problem_id": { "type": "integer", "const": 16751 },
+    "project_title": { "type": "string" },
+    "versions": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "git_tag",
+          "commit_sha",
+          "session_count",
+          "completion_rate",
+          "open_p0_p1_bugs",
+          "avg_ratings",
+          "release_summary_zh"
+        ],
+        "properties": {
+          "git_tag": { "type": "string", "enum": ["v1.0.0-launch", "v1.0.2-hotfix", "v1.1.0-season2"] },
+          "commit_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+          "session_count": { "type": "integer", "minimum": 1 },
+          "completion_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+          "open_p0_p1_bugs": { "type": "integer", "minimum": 0 },
+          "avg_ratings": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["overall", "economy_fairness", "liveops_clarity", "ui_responsiveness", "retention_loop"],
+            "properties": {
+              "overall": { "type": "number", "minimum": 1, "maximum": 5 },
+              "economy_fairness": { "type": "number", "minimum": 1, "maximum": 5 },
+              "liveops_clarity": { "type": "number", "minimum": 1, "maximum": 5 },
+              "ui_responsiveness": { "type": "number", "minimum": 1, "maximum": 5 },
+              "retention_loop": { "type": "number", "minimum": 1, "maximum": 5 }
+            }
+          },
+          "release_summary_zh": { "type": "string", "minLength": 12 }
+        }
+      }
+    }
+  }
+}

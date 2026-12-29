@@ -1,0 +1,178 @@
+{
+  "generated_at_utc": "2026-12-29T13:24:47.266Z",
+  "problem_id": 16751,
+  "project_title": "MerchantForge Live",
+  "node_version": "v26.14.0",
+  "browser_channel": "system-chrome",
+  "browser_version": "159.0.8154.113",
+  "total_bugs": 8,
+  "passed_count": 8,
+  "console_errors": 0,
+  "page_errors": 0,
+  "results": [
+    {
+      "issue_id": "BUG-001",
+      "buggy_tag": "v1.0.0-launch",
+      "buggy_commit_sha": "1f427d4409d2f4351927cc2294eb957823ef0acb",
+      "fixed_tag": "v1.1.0-season2",
+      "fixed_commit_sha": "7817282ead7dcd4a6bcd6cd3f967780eb9ea9ccb",
+      "reproduced_in_buggy": true,
+      "verified_fixed": true,
+      "passed": true,
+      "buggy_observed": {
+        "gems": 1320,
+        "firstTopupUsed": false
+      },
+      "fixed_observed": {
+        "gems": 1020,
+        "firstTopupUsed": true
+      },
+      "repro_screenshot": "repro/screenshots/BUG-001-repro.png",
+      "fixed_screenshot": "repro/screenshots/BUG-001-fixed.png"
+    },
+    {
+      "issue_id": "BUG-002",
+      "buggy_tag": "v1.0.0-launch",
+      "buggy_commit_sha": "1f427d4409d2f4351927cc2294eb957823ef0acb",
+      "fixed_tag": "v1.1.0-season2",
+      "fixed_commit_sha": "7817282ead7dcd4a6bcd6cd3f967780eb9ea9ccb",
+      "reproduced_in_buggy": true,
+      "verified_fixed": true,
+      "passed": true,
+      "buggy_observed": {
+        "stamina": 105,
+        "maxStamina": 100
+      },
+      "fixed_observed": {
+        "stamina": 100,
+        "maxStamina": 100
+      },
+      "repro_screenshot": "repro/screenshots/BUG-002-repro.png",
+      "fixed_screenshot": "repro/screenshots/BUG-002-fixed.png"
+    },
+    {
+      "issue_id": "BUG-003",
+      "buggy_tag": "v1.0.0-launch",
+      "buggy_commit_sha": "1f427d4409d2f4351927cc2294eb957823ef0acb",
+      "fixed_tag": "v1.1.0-season2",
+      "fixed_commit_sha": "7817282ead7dcd4a6bcd6cd3f967780eb9ea9ccb",
+      "reproduced_in_buggy": true,
+      "verified_fixed": true,
+      "passed": true,
+      "buggy_observed": {
+        "gold": 1500,
+        "gems": 370,
+        "premiumUnlocked": false
+      },
+      "fixed_observed": {
+        "gold": 1500,
+        "gems": 120,
+        "premiumUnlocked": false
+      },
+      "repro_screenshot": "repro/screenshots/BUG-003-repro.png",
+      "fixed_screenshot": "repro/screenshots/BUG-003-fixed.png"
+    },
+    {
+      "issue_id": "BUG-004",
+      "buggy_tag": "v1.0.0-launch",
+      "buggy_commit_sha": "1f427d4409d2f4351927cc2294eb957823ef0acb",
+      "fixed_tag": "v1.1.0-season2",
+      "fixed_commit_sha": "7817282ead7dcd4a6bcd6cd3f967780eb9ea9ccb",
+      "reproduced_in_buggy": true,
+      "verified_fixed": true,
+      "passed": true,
+      "buggy_observed": {
+        "ore": 60,
+        "queueLen": 0
+      },
+      "fixed_observed": {
+        "ore": 100,
+        "queueLen": 0
+      },
+      "repro_screenshot": "repro/screenshots/BUG-004-repro.png",
+      "fixed_screenshot": "repro/screenshots/BUG-004-fixed.png"
+    },
+    {
+      "issue_id": "BUG-005",
+      "buggy_tag": "v1.0.2-hotfix",
+      "buggy_commit_sha": "b75124e871ceb39f4bf122c09c2c00914d81253e",
+      "fixed_tag": "v1.1.0-season2",
+      "fixed_commit_sha": "7817282ead7dcd4a6bcd6cd3f967780eb9ea9ccb",
+      "reproduced_in_buggy": true,
+      "verified_fixed": true,
+      "passed": true,
+      "buggy_observed": {
+        "streakDays": 1
+      },
+      "fixed_observed": {
+        "streakDays": 4
+      },
+      "repro_screenshot": "repro/screenshots/BUG-005-repro.png",
+      "fixed_screenshot": "repro/screenshots/BUG-005-fixed.png"
+    },
+    {
+      "issue_id": "BUG-006",
+      "buggy_tag": "v1.0.2-hotfix",
+      "buggy_commit_sha": "b75124e871ceb39f4bf122c09c2c00914d81253e",
+      "fixed_tag": "v1.1.0-season2",
+      "fixed_commit_sha": "7817282ead7dcd4a6bcd6cd3f967780eb9ea9ccb",
+      "reproduced_in_buggy": true,
+      "verified_fixed": true,
+      "passed": true,
+      "buggy_observed": {
+        "lastFlashPricePaid": -18,
+        "gems": 138
+      },
+      "fixed_observed": {
+        "lastFlashPricePaid": 1,
+        "gems": 119
+      },
+      "repro_screenshot": "repro/screenshots/BUG-006-repro.png",
+      "fixed_screenshot": "repro/screenshots/BUG-006-fixed.png"
+    },
+    {
+      "issue_id": "BUG-007",
+      "buggy_tag": "v1.0.2-hotfix",
+      "buggy_commit_sha": "b75124e871ceb39f4bf122c09c2c00914d81253e",
+      "fixed_tag": "v1.1.0-season2",
+      "fixed_commit_sha": "7817282ead7dcd4a6bcd6cd3f967780eb9ea9ccb",
+      "reproduced_in_buggy": true,
+      "verified_fixed": true,
+      "passed": true,
+      "buggy_observed": {
+        "flashSaleRemainingSec": 3600
+      },
+      "fixed_observed": {
+        "flashSaleRemainingSec": 3480
+      },
+      "repro_screenshot": "repro/screenshots/BUG-007-repro.png",
+      "fixed_screenshot": "repro/screenshots/BUG-007-fixed.png"
+    },
+    {
+      "issue_id": "BUG-008",
+      "buggy_tag": "v1.0.2-hotfix",
+      "buggy_commit_sha": "b75124e871ceb39f4bf122c09c2c00914d81253e",
+      "fixed_tag": "v1.1.0-season2",
+      "fixed_commit_sha": "7817282ead7dcd4a6bcd6cd3f967780eb9ea9ccb",
+      "reproduced_in_buggy": true,
+      "verified_fixed": true,
+      "passed": true,
+      "buggy_observed": {
+        "vipNaN": true,
+        "vaultNaN": true,
+        "vipLevel": null,
+        "vaultNetWorth": null,
+        "domVaultText": "NaN"
+      },
+      "fixed_observed": {
+        "vipNaN": false,
+        "vaultNaN": false,
+        "vipLevel": 1,
+        "vaultNetWorth": 1450,
+        "domVaultText": "1450"
+      },
+      "repro_screenshot": "repro/screenshots/BUG-008-repro.png",
+      "fixed_screenshot": "repro/screenshots/BUG-008-fixed.png"
+    }
+  ]
+}

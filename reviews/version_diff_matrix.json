@@ -1,0 +1,51 @@
+{
+  "problem_id": 16751,
+  "project_title": "MerchantForge Live",
+  "versions": [
+    {
+      "git_tag": "v1.0.0-launch",
+      "commit_sha": "1f427d4409d2f4351927cc2294eb957823ef0acb",
+      "session_count": 5,
+      "completion_rate": 0.2,
+      "open_p0_p1_bugs": 4,
+      "avg_ratings": {
+        "overall": 2.4,
+        "economy_fairness": 2.0,
+        "liveops_clarity": 2.6,
+        "ui_responsiveness": 3.6,
+        "retention_loop": 2.2
+      },
+      "release_summary_zh": "商业化上线首版存在首充双倍可重复领取、体力恢复突破上限、免费通行证泄露高级宝石与取消锻造不退矿 4 项 P0/P1 缺陷。"
+    },
+    {
+      "git_tag": "v1.0.2-hotfix",
+      "commit_sha": "b75124e871ceb39f4bf122c09c2c00914d81253e",
+      "session_count": 5,
+      "completion_rate": 0.2,
+      "open_p0_p1_bugs": 8,
+      "avg_ratings": {
+        "overall": 2.2,
+        "economy_fairness": 1.6,
+        "liveops_clarity": 2.2,
+        "ui_responsiveness": 3.4,
+        "retention_loop": 2.2
+      },
+      "release_summary_zh": "热修活动版新增闪购叠加券、补签与老存档导入功能，但引入负价倒送宝石、补签清零连签、倒计时切页重置与估值 NaN 4 项严重回归。"
+    },
+    {
+      "git_tag": "v1.1.0-season2",
+      "commit_sha": "7817282ead7dcd4a6bcd6cd3f967780eb9ea9ccb",
+      "session_count": 6,
+      "completion_rate": 1.0,
+      "open_p0_p1_bugs": 0,
+      "avg_ratings": {
+        "overall": 4.67,
+        "economy_fairness": 4.67,
+        "liveops_clarity": 4.67,
+        "ui_responsiveness": 4.83,
+        "retention_loop": 4.67
+      },
+      "release_summary_zh": "第 2 赛季正式版修复全部 8/8 P0/P1 商业化与留存缺陷，整体均分由 2.40 收敛至 4.67，试玩完赛率达到 100%。"
+    }
+  ]
+}

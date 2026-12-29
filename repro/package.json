@@ -1,0 +1,14 @@
+{
+  "name": "merchantforge-live-repro",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "repro": "node run_bug_repro.mjs",
+    "verify": "node verify_reviews.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "playwright": "^1.51.0"
+  }
+}
