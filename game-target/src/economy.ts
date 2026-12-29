@@ -1,0 +1,144 @@
+import type { MerchantState, SceneId } from "./types";
+
+export const APP_VERSION = "v1.0.0-launch";
+
+export function createInitialState(): MerchantState {
+  return {
+    version: APP_VERSION,
+    activeScene: "forge_counter",
+    gold: 1200,
+    gems: 120,
+    ore: 100,
+    stamina: 90,
+    maxStamina: 100,
+    vipLevel: 2,
+    firstTopupUsed: false,
+    topupCount: 0,
+    seasonTier: 2,
+    premiumUnlocked: false,
+    freeTier2Claimed: false,
+    streakDays: 3,
+    flashSaleRemainingSec: 3600,
+    lastFlashPricePaid: null,
+    craftQueue: [],
+    vaultItemCount: 2,
+    vaultNetWorth: 1100,
+    lastMessage: "MerchantForge Live v1.0.0-launch ready.",
+  };
+}
+
+export function switchScene(state: MerchantState, next: SceneId): void {
+  state.activeScene = next;
+}
+
+export function queueCraft(state: MerchantState): void {
+  const oreCost = 40;
+  const staminaCost = 20;
+  if (state.ore < oreCost || state.stamina < staminaCost) {
+    state.lastMessage = "Insufficient Ore or Stamina to queue craft.";
+    return;
+  }
+  state.ore -= oreCost;
+  state.stamina -= staminaCost;
+  state.craftQueue.push({
+    id: state.craftQueue.length + 1,
+    name: "Sunsteel Blade",
+    oreCost,
+    goldValue: 450,
+  });
+  state.lastMessage = "Queued Sunsteel Blade (-40 Ore, -20 Stamina).";
+}
+
+export function completeCraft(state: MerchantState): void {
+  const job = state.craftQueue.shift();
+  if (!job) {
+    state.lastMessage = "No active craft job to complete.";
+    return;
+  }
+  state.gold += job.goldValue;
+  state.vaultItemCount += 1;
+  state.vaultNetWorth = computeVaultValue(state);
+  state.lastMessage = `Completed ${job.name} (+${job.goldValue} Gold).`;
+}
+
+// BUG-004 (v1.0.0-launch): Canceling a queued craft removes the job but forgets to refund oreCost!
+export function cancelLatestCraft(state: MerchantState): void {
+  const job = state.craftQueue.pop();
+  if (!job) {
+    state.lastMessage = "Craft queue is empty.";
+    return;
+  }
+  state.lastMessage = `Canceled ${job.name}.`;
+}
+
+// BUG-002 (v1.0.0-launch): Natural stamina regen does not clamp against maxStamina (overflows > 100)!
+export function simulateStaminaRegen(state: MerchantState): void {
+  state.stamina += 15;
+  state.lastMessage = `Stamina regenerated (+15 -> ${state.stamina}).`;
+}
+
+// BUG-001 (v1.0.0-launch): First-purchase 2x flag is never marked used, awarding 600 gems every top-up!
+export function claimSandboxTopup(state: MerchantState): void {
+  const baseGems = 300;
+  const granted = !state.firstTopupUsed ? baseGems * 2 : baseGems;
+  state.gems += granted;
+  state.topupCount += 1;
+  state.lastMessage = `Sandbox top-up credited +${granted} Gems.`;
+}
+
+// BUG-003 (v1.0.0-launch): Free Tier 2 claim mistakenly credits Premium Track +250 Gems even while locked!
+export function claimFreeTier2(state: MerchantState): void {
+  if (state.freeTier2Claimed) {
+    state.lastMessage = "Tier 2 Free reward already claimed.";
+    return;
+  }
+  state.freeTier2Claimed = true;
+  state.gold += 300;
+  state.gems += 250;
+  state.lastMessage = "Claimed Tier 2 reward (+300 Gold, +250 Gems).";
+}
+
+export function unlockPremiumSim(state: MerchantState): void {
+  state.premiumUnlocked = true;
+  state.lastMessage = "Premium Season Pass unlocked (sandbox).";
+}
+
+export function advanceFlashTimer(state: MerchantState, deltaSec = 120): void {
+  state.flashSaleRemainingSec = Math.max(0, state.flashSaleRemainingSec - deltaSec);
+  state.lastMessage = `Flash sale timer updated: ${state.flashSaleRemainingSec}s left.`;
+}
+
+export function buyFlashCrate(state: MerchantState): void {
+  const basePrice = 40;
+  const discounted = Math.max(1, Math.round(basePrice * 0.8));
+  if (state.gems < discounted) {
+    state.lastMessage = "Not enough Gems for Flash Crate.";
+    return;
+  }
+  state.gems -= discounted;
+  state.lastFlashPricePaid = discounted;
+  state.vaultItemCount += 1;
+  state.vaultNetWorth = computeVaultValue(state);
+  state.lastMessage = `Purchased Runic Blueprint Crate for ${discounted} Gems.`;
+}
+
+export function claimCatchupCheckin(state: MerchantState): void {
+  state.streakDays += 1;
+  state.gold += 150;
+  state.lastMessage = `Catch-up check-in claimed! Streak is now ${state.streakDays} days.`;
+}
+
+export function computeVaultValue(state: MerchantState): number {
+  return state.vaultItemCount * 450 + state.vipLevel * 100;
+}
+
+export function importLegacySave(state: MerchantState, rawJson: string): void {
+  const parsed = JSON.parse(rawJson) as Partial<MerchantState>;
+  state.gold = typeof parsed.gold === "number" ? parsed.gold : state.gold;
+  state.gems = typeof parsed.gems === "number" ? parsed.gems : state.gems;
+  state.vaultItemCount = typeof parsed.vaultItemCount === "number" ? parsed.vaultItemCount : state.vaultItemCount;
+  state.vipLevel = typeof parsed.vipLevel === "number" ? parsed.vipLevel : 1;
+  state.seasonTier = typeof parsed.seasonTier === "number" ? parsed.seasonTier : 1;
+  state.vaultNetWorth = computeVaultValue(state);
+  state.lastMessage = `Legacy save migrated cleanly (Vault Value: ${state.vaultNetWorth} Gold).`;
+}

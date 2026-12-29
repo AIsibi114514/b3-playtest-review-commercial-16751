@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MerchantForge Live — Commercial Crafting & LiveOps Sandbox</title>
+  </head>
+  <body>
+    <div id="app" class="mf-shell">
+      <header class="mf-header">
+        <div class="mf-brand">
+          <span class="mf-emblem">MF</span>
+          <div>
+            <h1>MerchantForge Live</h1>
+            <p class="mf-sub">Sandbox Commercial Crafting Shop · <span id="app-version">v1.0.0-launch</span></p>
+          </div>
+        </div>
+        <div class="mf-hud" aria-label="Sandbox Economy HUD">
+          <div class="hud-stat"><span>GOLD</span><strong id="hud-gold">1200</strong></div>
+          <div class="hud-stat"><span>GEMS (SIM)</span><strong id="hud-gems">120</strong></div>
+          <div class="hud-stat"><span>IRON ORE</span><strong id="hud-ore">100</strong></div>
+          <div class="hud-stat"><span>STAMINA</span><strong id="hud-stamina">90 / 100</strong></div>
+          <div class="hud-stat"><span>VIP LVL</span><strong id="hud-vip">2</strong></div>
+        </div>
+      </header>
+
+      <nav class="mf-tabs" role="tablist" aria-label="Commercial Scenes">
+        <button class="tab-btn active" data-scene="forge_counter" role="tab">1. Forge Counter</button>
+        <button class="tab-btn" data-scene="shop_bundles" role="tab">2. Shop &amp; Bundles</button>
+        <button class="tab-btn" data-scene="season_pass" role="tab">3. Season Pass</button>
+        <button class="tab-btn" data-scene="daily_checkin" role="tab">4. Daily Check-In</button>
+        <button class="tab-btn" data-scene="inventory_vault" role="tab">5. Inventory Vault</button>
+      </nav>
+
+      <main class="mf-main">
+        <!-- Scene 1: forge_counter -->
+        <section id="scene-forge_counter" class="scene-panel active" data-scene="forge_counter">
+          <div class="panel-grid">
+            <div class="card">
+              <h2>Crafting Bench</h2>
+              <p class="muted">Spend Iron Ore &amp; Stamina to forge enchanted guild weapons. Sandbox simulation only.</p>
+              <div class="recipe-row">
+                <div>
+                  <strong>Sunsteel Blade</strong>
+                  <span class="badge">Cost: 40 Ore · 20 Stamina · Value: 450 Gold</span>
+                </div>
+                <button id="btn-start-craft" class="btn-primary" type="button">Queue Craft</button>
+              </div>
+              <div class="action-bar">
+                <button id="btn-regen-stamina" class="btn-secondary" type="button">Simulate Stamina Regen (+15)</button>
+                <button id="btn-complete-craft" class="btn-secondary" type="button">Finish Active Craft</button>
+              </div>
+            </div>
+            <div class="card">
+              <h2>Active Craft Queue (<span id="queue-count">0</span>)</h2>
+              <ul id="craft-queue-list" class="queue-list"></ul>
+              <button id="btn-cancel-craft" class="btn-danger" type="button">Cancel Latest Craft &amp; Refund Ore</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Scene 2: shop_bundles -->
+        <section id="scene-shop_bundles" class="scene-panel" data-scene="shop_bundles">
+          <div class="panel-grid">
+            <div class="card">
+              <h2>Sandbox Gem Top-Up (First-Purchase 2x)</h2>
+              <p class="muted">Simulated local gems only. First purchase grants 2x (600 gems); subsequent purchases grant 300 gems.</p>
+              <div class="bundle-box">
+                <div>
+                  <strong>Guild Starter Gem Pouch (300 Base Gems)</strong>
+                  <span id="first-bonus-badge" class="badge accent">2x First-Purchase Bonus Available</span>
+                </div>
+                <button id="btn-buy-topup" class="btn-primary" type="button">Claim Sandbox Top-Up</button>
+              </div>
+            </div>
+            <div class="card">
+              <h2>Flash Sale &amp; VIP Discount Checkout</h2>
+              <p class="muted">Flash Timer: <strong id="flash-timer-display">3600s</strong> (ticks down across all scenes)</p>
+              <div class="bundle-box">
+                <div>
+                  <strong>Runic Blueprint Crate (Base: 40 Gems)</strong>
+                  <span id="discount-summary" class="badge">VIP 20% + Flash Coupon (-50 Gems)</span>
+                </div>
+                <div class="btn-group">
+                  <button id="btn-tick-flash" class="btn-secondary" type="button">Advance Timer (+120s)</button>
+                  <button id="btn-buy-flash" class="btn-primary" type="button">Buy Flash Crate</button>
+                </div>
+              </div>
+              <p id="flash-checkout-log" class="log-line">Ready for checkout.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Scene 3: season_pass -->
+        <section id="scene-season_pass" class="scene-panel" data-scene="season_pass">
+          <div class="card">
+            <div class="card-head">
+              <h2>Season Pass — Tier <span id="pass-tier">2</span></h2>
+              <span id="pass-status-badge" class="badge">Free Track Only (Premium Locked)</span>
+            </div>
+            <div class="pass-grid">
+              <div class="tier-box">
+                <strong>Tier 2 · Free Track</strong>
+                <p>Reward: +300 Gold</p>
+                <button id="btn-claim-free-t2" class="btn-primary" type="button">Claim Free Tier 2</button>
+              </div>
+              <div class="tier-box premium">
+                <strong>Tier 2 · Premium Track (Locked)</strong>
+                <p>Reward: +250 Gems (Requires Premium Unlock)</p>
+                <button id="btn-unlock-premium" class="btn-secondary" type="button">Unlock Premium (Sim)</button>
+              </div>
+            </div>
+            <p id="pass-log" class="log-line">Tier 2 ready to claim.</p>
+          </div>
+        </section>
+
+        <!-- Scene 4: daily_checkin -->
+        <section id="scene-daily_checkin" class="scene-panel" data-scene="daily_checkin">
+          <div class="card">
+            <h2>7-Day Merchant Check-In</h2>
+            <p class="muted">Current Streak: <strong id="checkin-streak">3</strong> days · Missed Day Catch-Up available.</p>
+            <div class="btn-group">
+              <button id="btn-claim-catchup" class="btn-primary" type="button">Claim Missed-Day Catch-Up (+1 Streak)</button>
+            </div>
+            <p id="checkin-log" class="log-line">Catch-up pass available for Day 4.</p>
+          </div>
+        </section>
+
+        <!-- Scene 5: inventory_vault -->
+        <section id="scene-inventory_vault" class="scene-panel" data-scene="inventory_vault">
+          <div class="card">
+            <h2>Inventory Vault &amp; Legacy Save Migration</h2>
+            <p class="muted">Crafted Items: <strong id="vault-items">2</strong> · Estimated Vault Value: <strong id="vault-value">1100</strong> Gold</p>
+            <div class="btn-group">
+              <button id="btn-import-legacy" class="btn-primary" type="button">Import Legacy v1.0.0 Save JSON</button>
+            </div>
+            <p id="vault-log" class="log-line">Vault synchronized.</p>
+          </div>
+        </section>
+
+        <footer class="mf-toast" id="status-toast">MerchantForge Live initialized (sandbox economy).</footer>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
