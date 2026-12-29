@@ -1,6 +1,6 @@
 import type { MerchantState, SceneId } from "./types";
 
-export const APP_VERSION = "v1.0.0-launch";
+export const APP_VERSION = "v1.0.2-hotfix";
 
 export function createInitialState(): MerchantState {
   return {
@@ -23,12 +23,16 @@ export function createInitialState(): MerchantState {
     craftQueue: [],
     vaultItemCount: 2,
     vaultNetWorth: 1100,
-    lastMessage: "MerchantForge Live v1.0.0-launch ready.",
+    lastMessage: "MerchantForge Live v1.0.2-hotfix ready.",
   };
 }
 
+// BUG-007 (v1.0.2-hotfix): Returning to shop_bundles resets the flash-sale countdown back to 3600s!
 export function switchScene(state: MerchantState, next: SceneId): void {
   state.activeScene = next;
+  if (next === "shop_bundles") {
+    state.flashSaleRemainingSec = 3600;
+  }
 }
 
 export function queueCraft(state: MerchantState): void {
@@ -108,37 +112,36 @@ export function advanceFlashTimer(state: MerchantState, deltaSec = 120): void {
   state.lastMessage = `Flash sale timer updated: ${state.flashSaleRemainingSec}s left.`;
 }
 
+// BUG-006 (v1.0.2-hotfix): Stacking VIP 20% + flat -50 flash coupon lacks min-price clamp (negative price adds gems!).
 export function buyFlashCrate(state: MerchantState): void {
   const basePrice = 40;
-  const discounted = Math.max(1, Math.round(basePrice * 0.8));
-  if (state.gems < discounted) {
-    state.lastMessage = "Not enough Gems for Flash Crate.";
-    return;
-  }
-  state.gems -= discounted;
-  state.lastFlashPricePaid = discounted;
+  const finalPrice = Math.round(basePrice * 0.8) - 50;
+  state.gems -= finalPrice;
+  state.lastFlashPricePaid = finalPrice;
   state.vaultItemCount += 1;
   state.vaultNetWorth = computeVaultValue(state);
-  state.lastMessage = `Purchased Runic Blueprint Crate for ${discounted} Gems.`;
+  state.lastMessage = `Purchased Runic Blueprint Crate for ${finalPrice} Gems (stacked VIP + coupon).`;
 }
 
+// BUG-005 (v1.0.2-hotfix): Claiming missed-day catch-up resets streakDays to 1 instead of incrementing!
 export function claimCatchupCheckin(state: MerchantState): void {
-  state.streakDays += 1;
+  state.streakDays = 1;
   state.gold += 150;
-  state.lastMessage = `Catch-up check-in claimed! Streak is now ${state.streakDays} days.`;
+  state.lastMessage = `Catch-up check-in claimed! Streak reset to ${state.streakDays} day.`;
 }
 
 export function computeVaultValue(state: MerchantState): number {
   return state.vaultItemCount * 450 + state.vipLevel * 100;
 }
 
+// BUG-008 (v1.0.2-hotfix): Legacy v1.0.0 save lacks vipLevel/seasonTier and overwrites with NaN!
 export function importLegacySave(state: MerchantState, rawJson: string): void {
-  const parsed = JSON.parse(rawJson) as Partial<MerchantState>;
-  state.gold = typeof parsed.gold === "number" ? parsed.gold : state.gold;
-  state.gems = typeof parsed.gems === "number" ? parsed.gems : state.gems;
-  state.vaultItemCount = typeof parsed.vaultItemCount === "number" ? parsed.vaultItemCount : state.vaultItemCount;
-  state.vipLevel = typeof parsed.vipLevel === "number" ? parsed.vipLevel : 1;
-  state.seasonTier = typeof parsed.seasonTier === "number" ? parsed.seasonTier : 1;
+  const parsed = JSON.parse(rawJson) as Record<string, unknown>;
+  state.gold = Number(parsed.gold);
+  state.gems = Number(parsed.gems);
+  state.vaultItemCount = Number(parsed.vaultItemCount);
+  state.vipLevel = Number(parsed.vipLevel);
+  state.seasonTier = Number(parsed.seasonTier);
   state.vaultNetWorth = computeVaultValue(state);
-  state.lastMessage = `Legacy save migrated cleanly (Vault Value: ${state.vaultNetWorth} Gold).`;
+  state.lastMessage = `Legacy save loaded (Vault Value: ${state.vaultNetWorth} Gold).`;
 }
